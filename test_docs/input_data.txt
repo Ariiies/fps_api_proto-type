@@ -1,0 +1,26 @@
+Example imput request:
+	["name", "lastname", "age","city", "state", "gender", "telephone", "email", "distributor_number","folio","regimen_fiscal","color","segment","model_group"]
+
+Example fields:
+TEST_DATA = {
+    "name": "Aries", 
+    "lastname": "Nameless",
+    "age": 30,
+    "city": "Guadalajara",
+    "state": "Jalisco",
+    "gender": "Masculino",
+    "telephone": "7231797337",
+    "email": "aries@test.mx",
+    "distributor_number": "12345",
+    "folio": "67890",
+    "regimen_fiscal": "fisica",
+    "color": "Blue",
+    "segment": "Motorcycles",
+    "model_group": "Sports"
+}
+
+Example curl:
+curl -X POST http://localhost:8001/fps-api/process-file \
+  -H "X-Secret-Token:123456" \
+  -F "file=@/home/pc/aries/fps_api_proto-type/test_docs/invoice_1.pdf;type=application/pdf" \
+  -F 'fields=["name","lastname","age","city","state","gender","telephone","email","distributor_number","folio","regimen_fiscal","color","segment","model_group"]'
