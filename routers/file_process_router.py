@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, Request, File, UploadFile, Form
 import logging
+import asyncio
 
 # import security and config from core module
 from core import settings, validate_api_key
@@ -61,7 +62,10 @@ async def process_file_endpoint(
     
     #print(f"Received file: {file.filename} with type: {file.content_type}")
     # process the file and perform OCR (now with real extraction!)
-    proceced_info = await process_file(file, fields=fields)
+    proceced_info = await asyncio.wait_for(
+            process_file(file, fields=fields), 
+            timeout=15.0
+        )
 
     # extract data from OCR result
     extraction_source = proceced_info.extraction_source
